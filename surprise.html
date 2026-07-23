@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Special Surprise ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#ffe1f0,#fff,#f3e5ff);
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+.hearts span{
+
+position:absolute;
+
+font-size:25px;
+
+animation:float 10s linear infinite;
+
+opacity:.7;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) scale(1.5);
+opacity:0;
+}
+
+}
+
+.container{
+
+text-align:center;
+
+padding:30px;
+
+}
+
+h1{
+
+font-family:'Great Vibes',cursive;
+
+font-size:70px;
+
+color:#ff3d82;
+
+margin-bottom:20px;
+
+}
+
+.subtitle{
+
+font-size:20px;
+
+color:#666;
+
+margin-bottom:40px;
+
+}
+
+.gift{
+
+width:220px;
+height:220px;
+
+margin:auto;
+
+position:relative;
+
+cursor:pointer;
+
+transition:.5s;
+
+}
+
+.gift:hover{
+
+transform:scale(1.05);
+
+}
+
+.box{
+
+width:100%;
+height:100%;
+
+background:#ff4d88;
+
+border-radius:20px;
+
+position:absolute;
+
+bottom:0;
+
+box-shadow:0 15px 40px rgba(255,20,147,.35);
+
+}
+
+.ribbon-v{
+
+position:absolute;
+
+width:40px;
+height:100%;
+
+background:#fff;
+
+left:50%;
+transform:translateX(-50%);
+
+}
+
+.ribbon-h{
+
+position:absolute;
+
+width:100%;
+height:40px;
+
+background:#fff;
+
+top:50%;
+transform:translateY(-50%);
+
+}
+
+.lid{
+
+position:absolute;
+
+width:240px;
+height:50px;
+
+background:#ff2d75;
+
+border-radius:20px;
+
+top:-25px;
+left:-10px;
+
+transition:.8s;
+
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+.gift.open .lid{
+
+transform:translateY(-120px) rotate(-12deg);
+
+}
+
+.message{
+
+margin-top:40px;
+
+max-width:700px;
+
+background:white;
+
+padding:35px;
+
+border-radius:25px;
+
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+opacity:0;
+
+transform:translateY(30px);
+
+transition:1s;
+
+}
+
+.message.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+.message h2{
+
+font-family:'Great Vibes',cursive;
+
+font-size:50px;
+
+color:#ff3d82;
+
+margin-bottom:20px;
+
+}
+
+.message p{
+
+font-size:18px;
+
+line-height:34px;
+
+color:#555;
+
+}
+
+.buttons{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:50px;
+
+}
+
+.btn{
+
+text-decoration:none;
+
+background:#ff4d88;
+
+color:white;
+
+padding:15px 35px;
+
+border-radius:40px;
+
+transition:.3s;
+
+}
+
+.btn:hover{
+
+background:#ff216c;
+
+}
+
+.confetti{
+
+position:absolute;
+
+width:12px;
+height:12px;
+
+background:red;
+
+top:-20px;
+
+animation:fall 4s linear infinite;
+
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+
+100%{
+transform:translateY(110vh) rotate(720deg);
+}
+
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:50px;
+}
+
+.message h2{
+font-size:38px;
+}
+
+.message p{
+font-size:16px;
+line-height:30px;
+}
+
+.gift{
+width:180px;
+height:180px;
+}
+
+.lid{
+width:200px;
+left:-10px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="hearts">
+<span style="left:5%;animation-delay:0s;">❤️</span>
+<span style="left:20%;animation-delay:2s;">🌸</span>
+<span style="left:35%;animation-delay:4s;">💖</span>
+<span style="left:50%;animation-delay:1s;">✨</span>
+<span style="left:65%;animation-delay:3s;">🌸</span>
+<span style="left:80%;animation-delay:5s;">❤️</span>
+</div>
+
+<div class="container">
+
+<h1>A Special Surprise 🎁</h1>
+
+<p class="subtitle">Click the gift box to open your Friendship Day surprise ✨</p>
+
+<div class="gift" id="gift" onclick="openGift()">
+
+<div class="lid"></div>
+
+<div class="box">
+
+<div class="ribbon-v"></div>
+
+<div class="ribbon-h"></div>
+
+</div>
+
+</div>
+
+<div class="message" id="message">
+
+<h2>Happy Friendship Day Rohini ❤️</h2>
+
+<p>
+
+You are one of the sweetest and strongest friends I know.
+
+Thank you for every smile,
+every memory,
+and every beautiful moment we have shared since **19 June 2017**.
+
+May Lord Krishna always bless you with happiness,
+success,
+peace,
+and endless reasons to smile.
+
+And whenever you see **11:11**,
+I hope every wish you make comes true. ✨
+
+Never stop being the amazing person you are.
+
+Stay happy 🌸
+
+Stay blessed 🦚
+
+Stay strong 💪
+
+And yes... enjoy lots of **Momos** 😄🥟
+
+Once again,
+
+**Happy Friendship Day!** ❤️✨
+
+</p>
+
+</div>
+
+<div class="buttons">
+
+<a href="wishes.html" class="btn">⬅ Previous</a>
+
+<a href="ending.html" class="btn">Final Page ➜</a>
+
+</div>
+
+</div>
+
+<script>
+
+function openGift(){
+
+document.getElementById("gift").classList.add("open");
+
+setTimeout(()=>{
+
+document.getElementById("message").classList.add("show");
+
+createConfetti();
+
+},600);
+
+}
+
+function createConfetti(){
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement('div');
+
+c.className='confetti';
+
+c.style.left=Math.random()*100+'vw';
+
+c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+
+c.style.animationDuration=(Math.random()*3+2)+'s';
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

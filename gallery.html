@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Photo Gallery ❤️</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#ffe8f3,#ffffff,#f6e8ff);
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:50px 0;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:70px;
+text-align:center;
+color:#ff3f86;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:#666;
+margin-bottom:50px;
+font-size:18px;
+}
+
+.gallery{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+
+}
+
+.gallery img{
+
+width:100%;
+height:380px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:.4s;
+
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+}
+
+.gallery img:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 15px 40px rgba(255,20,147,.35);
+
+}
+
+.lightbox{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,.9);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+z-index:1000;
+
+}
+
+.lightbox img{
+
+max-width:90%;
+max-height:90%;
+
+border-radius:15px;
+
+}
+
+.close{
+
+position:absolute;
+
+top:30px;
+right:40px;
+
+font-size:40px;
+color:white;
+
+cursor:pointer;
+
+}
+
+.buttons{
+
+display:flex;
+justify-content:space-between;
+margin-top:60px;
+
+}
+
+.btn{
+
+background:#ff4d88;
+color:white;
+text-decoration:none;
+padding:15px 35px;
+border-radius:40px;
+transition:.3s;
+}
+
+.btn:hover{
+
+background:#ff1b68;
+
+}
+
+@media(max-width:768px){
+
+h1{
+
+font-size:50px;
+
+}
+
+.gallery img{
+
+height:300px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Beautiful clicks 📸</h1>
+
+<p class="subtitle">
+Every picture tells a story, and every smile becomes a memory. ❤️
+</p>
+
+<div class="gallery">
+
+<img src="roh6.jpeg" onclick="openImage(this.src)">
+
+<img src="roh3.jpeg" onclick="openImage(this.src)">
+
+<img src="roh1.jpeg" onclick="openImage(this.src)">
+
+<img src="roh5.jpeg" onclick="openImage(this.src)">
+
+
+
+</div>
+
+<div class="buttons">
+
+<a href="about.html" class="btn">⬅ Previous</a>
+
+<a href="wishes.html" class="btn">Next ➜</a>
+
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox">
+
+<span class="close" onclick="closeImage()">&times;</span>
+
+<img id="popup">
+
+</div>
+
+<script>
+
+function openImage(src){
+
+document.getElementById("lightbox").style.display="flex";
+
+document.getElementById("popup").src=src;
+
+}
+
+function closeImage(){
+
+document.getElementById("lightbox").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
